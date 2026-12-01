@@ -685,10 +685,19 @@ export default function App() {
         }),
       });
 
-      const data = (await response.json()) as {
+      const rawText = await response.text();
+      let data: {
         sentences?: VerifiedSentence[];
         error?: string;
-      };
+      } = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+      } catch {
+        setErrorMessage(
+          "실시간 AI 검증 서버(/api/cross-check)에 연결할 수 없습니다. 정적 웹 호스팅(GitHub Pages) 환경에서는 '데모 데이터로 즉시 시연' 기능을 이용해 주세요."
+        );
+        return;
+      }
 
       if (!response.ok) {
         setErrorMessage(

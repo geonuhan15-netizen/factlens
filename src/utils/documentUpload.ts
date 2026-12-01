@@ -56,11 +56,19 @@ export async function extractDocumentFromFile(
       body: JSON.stringify({ fileName, base64Data }),
     });
 
-    const data = (await response.json()) as {
+    const rawText = await response.text();
+    let data: {
       text?: string;
       pageCount?: number;
       error?: string;
-    };
+    } = {};
+    try {
+      data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+    } catch {
+      throw new Error(
+        "PDF/Word 서버 파싱 API에 연결할 수 없습니다. 정적 호스팅 환경에서는 텍스트(.txt, .md, .csv) 업로드나 직접 붙여넣기를 이용해 주세요."
+      );
+    }
 
     if (!response.ok || !data.text) {
       throw new Error(
