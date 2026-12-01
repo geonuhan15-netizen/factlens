@@ -15,20 +15,104 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      media="print"
+      onload="this.media='all'"
     />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap"
+      />
+    </noscript>
+    <script>
+      if (typeof Object.hasOwn !== "function") {
+        Object.hasOwn = function (obj, prop) {
+          return Object.prototype.hasOwnProperty.call(Object(obj), prop);
+        };
+      }
+    </script>
   </head>
   <body class="bg-[#F4F6F9] text-slate-900 antialiased selection:bg-[#1B365D]/15 selection:text-[#1B365D]">
     <div id="root"></div>
+    <script>
+      (function () {
+        var shown = false;
+        function showBootFallback(detail) {
+          if (shown || window.__FACTLENS_MOUNTED__) return;
+          var root = document.getElementById("root");
+          if (!root || root.childElementCount > 0) return;
+          shown = true;
+          var wrap = document.createElement("div");
+          wrap.style.cssText =
+            "min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F4F6F9;font-family:-apple-system,BlinkMacSystemFont,sans-serif;";
+          var card = document.createElement("div");
+          card.style.cssText =
+            "max-width:420px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;text-align:center;color:#0f172a;";
+          var title = document.createElement("h2");
+          title.style.cssText = "margin:0;font-size:16px;font-weight:700;";
+          title.textContent = "화면을 불러오는 중 문제가 발생했습니다";
+          var desc = document.createElement("p");
+          desc.style.cssText =
+            "margin:10px 0 0;font-size:13px;line-height:1.6;color:#475569;";
+          desc.textContent = detail
+            ? "상세: " + detail
+            : "브라우저 캐시를 초기화하여 다시 불러와 주세요.";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "새로고침";
+          btn.style.cssText =
+            "margin-top:16px;cursor:pointer;border:none;border-radius:8px;background:#1B365D;color:#fff;padding:10px 18px;font-size:13px;font-weight:600;";
+          btn.onclick = function () {
+            window.location.replace(
+              window.location.pathname + "?v=" + Date.now() + window.location.hash
+            );
+          };
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(btn);
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }
+        window.addEventListener(
+          "error",
+          function (e) {
+            if (window.__FACTLENS_MOUNTED__) return;
+            var msg =
+              (e && e.message) ||
+              (e && e.target && e.target.src ? "스크립트 로드 실패" : "");
+            if (msg) showBootFallback(msg);
+          },
+          true
+        );
+        window.setTimeout(function () {
+          if (!window.__FACTLENS_MOUNTED__) {
+            showBootFallback("");
+          }
+        }, 6000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
